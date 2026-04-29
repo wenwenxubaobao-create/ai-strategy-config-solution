@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI 策略配置中心方案</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#overview" aria-label="回到顶部">
+        <span class="brand-mark">B</span>
+        <span>
+          <strong>AI 策略配置中心</strong>
+          <em>方案评审版</em>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="页面导航">
+        <a href="#overview">总览</a>
+        <a href="#logic">配置链路</a>
+        <a href="#modules">页面职责</a>
+        <a href="#rules">交互规则</a>
+        <a href="#scope">版本边界</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="overview" class="hero section-band">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">Prompt Configuration Platform</p>
+          <h1>AI 策略配置中心</h1>
+          <p class="hero-lead">
+            从模型、业务维度、提示词、知识指南到策略编排，统一管理招聘评估场景里的 AI 调用规则，让每个业务节点稳定命中正确策略，并用调试验证 Prompt 拼接是否准确。
+          </p>
+
+          <div class="hero-actions" aria-label="核心结论">
+            <a class="primary-action" href="#prototype">查看高保真界面</a>
+            <a class="secondary-action" href="#logic">查看命中逻辑</a>
+          </div>
+
+          <dl class="summary-grid">
+            <div>
+              <dt>核心目标</dt>
+              <dd>降低 AI 配置分散带来的错误调用风险</dd>
+            </div>
+            <div>
+              <dt>主用户</dt>
+              <dd>AI 策略配置人员、招聘业务运营、系统管理员</dd>
+            </div>
+            <div>
+              <dt>本版范围</dt>
+              <dd>资源配置、策略编排、命中调试、停用联动</dd>
+            </div>
+          </dl>
+        </div>
+
+        <section id="prototype" class="product-frame reveal" aria-label="高保真产品界面展示">
+          <div class="frame-topbar">
+            <div class="frame-logo">BILLJIE</div>
+            <div class="frame-search">搜索策略 / 模型 / 提示词</div>
+            <div class="frame-user">B-10101 徐包包</div>
+          </div>
+
+          <div class="frame-body">
+            <aside class="frame-sidebar">
+              <p>策略编排与调试</p>
+              <button class="side-link is-active" type="button" data-view="strategy">策略编排</button>
+              <button class="side-link" type="button" data-view="debug">策略调试</button>
+              <p>底层资源配置</p>
+              <button class="side-link" type="button" data-view="resources">资源总览</button>
+            </aside>
+
+            <div class="frame-main">
+              <div class="mock-tabs" role="tablist" aria-label="界面切换">
+                <button class="mock-tab is-active" type="button" data-view="strategy">策略编排</button>
+                <button class="mock-tab" type="button" data-view="debug">策略调试</button>
+                <button class="mock-tab" type="button" data-view="resources">资源配置</button>
+              </div>
+
+              <section class="mock-panel is-active" data-panel="strategy">
+                <div class="toolbar">
+                  <div class="segmented">
+                    <button class="is-active" type="button">全部 4</button>
+                    <button type="button">已发布 3</button>
+                    <button type="button">已停用 1</button>
+                  </div>
+                  <div class="toolbar-actions">
+                    <span class="input-like">策略名称</span>
+                    <span class="input-like">业务线</span>
+                    <button class="teal-button" type="button">新增策略</button>
+                  </div>
+                </div>
+
+                <article class="strategy-row">
+                  <header>
+                    <div>
+                      <h3>MAX-用户-1-策略</h3>
+                      <p>业务线：华为 BSL-001 ｜ 阿里 BSL-002</p>
+                    </div>
+                    <div class="row-actions">
+                      <button class="icon-action" type="button" aria-label="复制">复制</button>
+                      <button class="icon-action" type="button" aria-label="编辑">编辑</button>
+                      <span class="status-pill published">已发布</span>
+                    </div>
+                  </header>
+
+                  <div class="node-grid">
+                    <div class="node-card">
+                      <span class="node-icon orange">JD</span>
+                      <strong>JD 清洗</strong>
+                      <dl>
+                        <div><dt>Prompt</dt><dd>JD 清洗-用户-1-升级版</dd></div>
+                        <div><dt>Model</dt><dd>MAX</dd></div>
+                        <div><dt>知识</dt><dd>招聘需求规则</dd></div>
+                      </dl>
+                    </div>
+                    <div class="node-card">
+                      <span class="node-icon amber">CV</span>
+                      <strong>简历初筛</strong>
+                      <dl>
+                        <div><dt>Prompt</dt><dd>简历初筛-元提示词</dd></div>
+                        <div><dt>Model</dt><dd>默认模型</dd></div>
+                        <div><dt>知识</dt><dd>时间 / 薪资过高</dd></div>
+                      </dl>
+                    </div>
+                    <div class="node-card">
+                      <span class="node-icon green">S</span>
+                      <strong>简历算分</strong>
+                      <dl>
+                        <div><dt>Prompt</dt><dd>简历算分-用户-1-升级版</dd></div>
+                        <div><dt>Model</dt><dd>MAX</dd></div>
+                        <div><dt>知识</dt><dd>培训经历</dd></div>
+                      </dl>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="strategy-row compact-row">
+                  <header>
+                    <div>
+                      <h3>30B-技术岗-默认-策略</h3>
+                      <p>岗位类型：技术类 JBT-001</p>
+                    </div>
+                    <div class="row-actions">
+                      <span class="status-pill published">已发布</span>
+                    </div>
+                  </header>
+                  <div class="compact-nodes">
+                    <span>岗位分类</span>
+                    <span>JD 清洗</span>
+                    <span>简历初筛</span>
+                    <span>简历算分</span>
+                  </div>
+                </article>
+              </section>
+
+              <section class="mock-panel" data-panel="debug">
+                <div class="debug-layout">
+                  <div class="debug-request">
+                    <h3>调试请求</h3>
+                    <label>工单名称 / 编号</label>
+                    <div class="form-control">G202610102033</div>
+                    <label>流程节点</label>
+                    <div class="form-control chip-control">JD 清洗 <span>×</span></div>
+                    <button class="teal-button run-debug" type="button">运行调试</button>
+                    <p class="logic-note">
+                      调试只校验策略命中与 Prompt 拼接，不调用模型生成答案。
+                    </p>
+                  </div>
+
+                  <div class="debug-result">
+                    <h3>命中结果</h3>
+                    <div class="match-chain">
+                      <div><span>1</span><strong>业务线</strong><em>华为 BSL-001</em></div>
+                      <div><span>2</span><strong>岗位类型</strong><em>技术类 JBT-001</em></div>
+                      <div><span>3</span><strong>策略编排</strong><em>MAX-用户-1-策略</em></div>
+                    </div>
+                    <div class="result-table">
+                      <p><span>Prompt</span><strong>JD 清洗-用户-1-升级版</strong></p>
+                      <p><span>Model</span><strong>MAX</strong></p>
+                      <p><span>知识&指南</span><strong>招聘需求规则 + 时间规则检索</strong></p>
+                    </div>
+                  </div>
+
+                  <div class="prompt-preview">
+                    <div class="preview-head">
+                      <h3>最终调用 Prompt</h3>
+                      <span>命中规则 + 主 Prompt + 追加规则 + 检索知识</span>
+                    </div>
+                    <pre>你是一名资深技术岗招聘评估专家。
+
+第一步：解析 JD，确定评估维度与必要条件。
+第二步：基于业务线「华为」与岗位类型「技术类」执行匹配。
+第三步：追加知识指南，优先处理时间、薪资、海外背景等规则。
+
+请输出结构化评估结果，不得因候选人优秀而降低标准。</pre>
+                  </div>
+                </div>
+              </section>
+
+              <section class="mock-panel" data-panel="resources">
+                <div class="resource-board">
+                  <article>
+                    <span class="resource-kicker">Model</span>
+                    <h3>AI 模型</h3>
+                    <p>维护模型名称、类型、URL、API Key、默认模型和授权状态。</p>
+                    <strong>Qwen-MAX</strong>
+                    <em>默认模型 · 已发布 · API Key 可用</em>
+                  </article>
+                  <article>
+                    <span class="resource-kicker">Dimension</span>
+                    <h3>业务维度</h3>
+                    <p>定义策略命中优先级，数字越小优先级越高。</p>
+                    <strong>业务线 · 优先级 1</strong>
+                    <em>华为 / 阿里 / 百度 / VIVO</em>
+                  </article>
+                  <article>
+                    <span class="resource-kicker">Prompt</span>
+                    <h3>提示词</h3>
+                    <p>更新发布后，已发布策略立即使用最新内容。</p>
+                    <strong>JD 清洗-用户-1-升级版</strong>
+                    <em>绑定 JD 清洗 · 被调用 1</em>
+                  </article>
+                  <article>
+                    <span class="resource-kicker">Guide</span>
+                    <h3>知识&指南</h3>
+                    <p>作为追加规则或检索知识参与最终 Prompt 拼接。</p>
+                    <strong>时间评估指南</strong>
+                    <em>应用场景：时间类要求评估</em>
+                  </article>
+                </div>
+
+                <div class="dependency-warning">
+                  <div>
+                    <strong>停用联动提醒</strong>
+                    <p>该提示词被 2 条策略引用。确认停用后，引用它的策略将同步停用。</p>
+                  </div>
+                  <button class="danger-button" type="button" data-open-modal>停用资源</button>
+                </div>
+              </section>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section id="logic" class="section-band light-band">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Configuration Logic</p>
+          <h2>从底层资源到业务命中的完整链路</h2>
+          <p>
+            本方案把 AI 调用配置拆成可维护的资源层、策略层和验证层。策略调试只查验命中规则与 Prompt 拼接，不产生 AI 业务答案。
+          </p>
+        </div>
+
+        <div class="flow-chain reveal" aria-label="配置链路">
+          <article>
+            <span>01</span>
+            <h3>底层资源</h3>
+            <p>模型、维度、提示词、知识指南独立维护，统一发布状态。</p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>策略编排</h3>
+            <p>选择流程节点和维度条件，为节点绑定 Model、Prompt、知识指南。</p>
+          </article>
+          <article>
+            <span>03</span>
+            <h3>命中排序</h3>
+            <p>多个策略同时命中时，按维度配置的优先级排序，1 为最高。</p>
+          </article>
+          <article>
+            <span>04</span>
+            <h3>调试验证</h3>
+            <p>输入工单与流程节点，查看命中策略和最终拼接 Prompt。</p>
+          </article>
+        </div>
+
+        <div class="rule-matrix reveal">
+          <div>
+            <h3>运行时命中规则</h3>
+            <ol>
+              <li>识别当前业务流程节点，例如 JD 清洗、简历初筛、简历算分。</li>
+              <li>读取工单信息，提取业务线、岗位类型、需求部门等维度值。</li>
+              <li>按维度优先级匹配已发布策略，优先级数字越小越先命中。</li>
+              <li>取策略中该流程节点绑定的 Model、Prompt、知识&指南。</li>
+              <li>拼接主 Prompt、追加规则和检索知识，形成最终调用 Prompt。</li>
+            </ol>
+          </div>
+          <div>
+            <h3>默认维度含义</h3>
+            <p>
+              默认维度不是普通筛选项，而是标记“这些流程节点必须使用 AI 和提示词”。如果缺少默认配置，业务流程无法继续执行。
+            </p>
+            <p>
+              因此，默认模型、默认提示词和默认维度共同承担兜底职责，避免关键流程节点没有可用 AI 配置。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="modules" class="section-band">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Page Responsibility</p>
+          <h2>页面结构与业务模块</h2>
+          <p>页面按完整配置链路展示：先准备底层资源，再进行策略编排，最后通过策略调试验证命中结果和 Prompt 拼接。</p>
+        </div>
+
+        <div class="screen-gallery reveal" aria-label="页面高保真 UI 图">
+          <article class="screen-card order-model">
+            <div class="screen-copy">
+              <span class="screen-index">01</span>
+              <h3>AI 模型</h3>
+              <p>维护策略可调用的大模型资源，包括模型连接、授权状态、默认模型和启停状态。</p>
+              <ul>
+                <li>卡片列表用于快速查看模型状态与 API Key 可用性。</li>
+                <li>配置弹窗维护模型名称、类型、URL、API Key。</li>
+                <li>全局默认模型有且只有一个。</li>
+              </ul>
+              <div class="shot-tabs" aria-label="AI 模型截图切换">
+                <button class="shot-tab is-active" type="button" data-shot-target="model-list">列表</button>
+                <button class="shot-tab" type="button" data-shot-target="model-modal">配置弹窗</button>
+              </div>
+            </div>
+            <div class="screen-frame-large">
+              <img class="screen-shot is-active" data-shot="model-list" src="assets/screens/model-list.png" alt="AI 模型列表高保真 UI">
+              <img class="screen-shot" data-shot="model-modal" src="assets/screens/model-modal.png" alt="AI 模型配置弹窗高保真 UI">
+            </div>
+          </article>
+
+          <article class="screen-card order-dimension">
+            <div class="screen-copy">
+              <span class="screen-index">02</span>
+              <h3>业务维度</h3>
+              <p>定义策略匹配条件和多策略命中的排序规则。多个策略同时命中时，按维度优先级排序，1 为最高。</p>
+              <ul>
+                <li>列表页展示维度优先级、维度值数量、状态和被调用策略。</li>
+                <li>编辑页维护维度值及其自动编码。</li>
+                <li>默认维度表示关键流程节点必须使用 AI 和提示词。</li>
+              </ul>
+              <div class="shot-tabs" aria-label="业务维度截图切换">
+                <button class="shot-tab is-active" type="button" data-shot-target="dimension-list">列表</button>
+                <button class="shot-tab" type="button" data-shot-target="dimension-edit">编辑</button>
+              </div>
+            </div>
+            <div class="screen-frame-large">
+              <img class="screen-shot is-active" data-shot="dimension-list" src="assets/screens/dimension-list.png" alt="业务维度列表高保真 UI">
+              <img class="screen-shot" data-shot="dimension-edit" src="assets/screens/dimension-edit.png" alt="业务维度编辑页高保真 UI">
+            </div>
+          </article>
+
+          <article class="screen-card order-prompt">
+            <div class="screen-copy">
+              <span class="screen-index">03</span>
+              <h3>提示词</h3>
+              <p>维护主 Prompt 资源，并绑定到具体流程节点。Prompt 更新发布后，引用它的已发布策略立即使用最新内容。</p>
+              <ul>
+                <li>列表页展示 Owner、绑定流程节点、状态、被调用策略数。</li>
+                <li>编辑页支持预览和 md 编辑，维护完整 Prompt 正文。</li>
+                <li>可设置是否为绑定流程节点下的默认提示词。</li>
+              </ul>
+              <div class="shot-tabs" aria-label="提示词截图切换">
+                <button class="shot-tab is-active" type="button" data-shot-target="prompt-list">列表</button>
+                <button class="shot-tab" type="button" data-shot-target="prompt-edit">编辑</button>
+                <button class="shot-tab" type="button" data-shot-target="prompt-empty">新建</button>
+              </div>
+            </div>
+            <div class="screen-frame-large">
+              <img class="screen-shot is-active" data-shot="prompt-list" src="assets/screens/prompt-list.png" alt="提示词列表高保真 UI">
+              <img class="screen-shot" data-shot="prompt-edit" src="assets/screens/prompt-edit.png" alt="提示词编辑页高保真 UI">
+              <img class="screen-shot" data-shot="prompt-empty" src="assets/screens/prompt-empty.png" alt="提示词新建页高保真 UI">
+            </div>
+          </article>
+
+          <article class="screen-card order-guide">
+            <div class="screen-copy">
+              <span class="screen-index">04</span>
+              <h3>知识&指南</h3>
+              <p>维护可追加到 Prompt 或用于检索的规则知识，补足主提示词无法覆盖的细分判断标准。</p>
+              <ul>
+                <li>列表页展示应用场景、发布状态、被调用策略和更新时间。</li>
+                <li>编辑页维护知识指南名称、应用场景和规则正文。</li>
+                <li>在最终 Prompt 中作为追加规则或检索知识参与拼接。</li>
+              </ul>
+              <div class="shot-tabs" aria-label="知识指南截图切换">
+                <button class="shot-tab is-active" type="button" data-shot-target="guide-list">列表</button>
+                <button class="shot-tab" type="button" data-shot-target="guide-edit">编辑</button>
+              </div>
+            </div>
+            <div class="screen-frame-large">
+              <img class="screen-shot is-active" data-shot="guide-list" src="assets/screens/guide-list.png" alt="知识指南列表高保真 UI">
+              <img class="screen-shot" data-shot="guide-edit" src="assets/screens/guide-edit.png" alt="知识指南编辑页高保真 UI">
+            </div>
+          </article>
+
+          <article class="screen-card order-strategy">
+            <div class="screen-copy">
+              <span class="screen-index">05</span>
+              <h3>策略编排</h3>
+              <p>负责把流程节点、业务维度、模型、提示词和知识指南组合成可发布策略，是整套配置链路的核心工作页。</p>
+              <ul>
+                <li>列表页展示策略状态、覆盖业务线、节点绑定和发布状态。</li>
+                <li>编辑页维护策略信息、维度条件和每个流程节点的资源绑定。</li>
+                <li>新建空态提示先选择流程节点，再生成流程绑定表。</li>
+              </ul>
+              <div class="shot-tabs" aria-label="策略编排截图切换">
+                <button class="shot-tab is-active" type="button" data-shot-target="strategy-list">列表</button>
+                <button class="shot-tab" type="button" data-shot-target="strategy-edit">编辑</button>
+                <button class="shot-tab" type="button" data-shot-target="strategy-empty">新建空态</button>
+              </div>
+            </div>
+            <div class="screen-frame-large">
+              <img class="screen-shot is-active" data-shot="strategy-list" src="assets/screens/strategy-list.png" alt="策略编排列表页高保真 UI">
+              <img class="screen-shot" data-shot="strategy-edit" src="assets/screens/strategy-edit.png" alt="策略编排编辑页高保真 UI">
+              <img class="screen-shot" data-shot="strategy-empty" src="assets/screens/strategy-empty.png" alt="策略编排新建空态高保真 UI">
+            </div>
+          </article>
+
+          <article class="screen-card order-debug">
+            <div class="screen-copy">
+              <span class="screen-index">06</span>
+              <h3>策略调试</h3>
+              <p>用于输入工单和流程节点，检查最终命中的策略、模型、提示词和知识指南，定位配置是否准确。</p>
+              <ul>
+                <li>调试前展示输入表单、规则说明和结果空态。</li>
+                <li>调试后展示命中结果和最终调用 Prompt。</li>
+                <li>不真实调用模型，不输出 AI 业务答案。</li>
+              </ul>
+              <div class="shot-tabs" aria-label="策略调试截图切换">
+                <button class="shot-tab is-active" type="button" data-shot-target="debug-result">命中结果</button>
+                <button class="shot-tab" type="button" data-shot-target="debug-empty">调试前</button>
+              </div>
+            </div>
+            <div class="screen-frame-large">
+              <img class="screen-shot is-active" data-shot="debug-result" src="assets/screens/debug-result.png" alt="策略调试命中结果高保真 UI">
+              <img class="screen-shot" data-shot="debug-empty" src="assets/screens/debug-empty.png" alt="策略调试空态高保真 UI">
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="rules" class="section-band dark-band">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Interaction Rules</p>
+          <h2>发布、停用与调试反馈规则</h2>
+          <p>关键操作必须让配置人员明确知道影响范围，尤其是资源被策略引用时的联动关系。</p>
+        </div>
+
+        <div class="state-grid reveal">
+          <article>
+            <h3>发布 / 更新发布</h3>
+            <p>发布成功后，资源进入已发布状态。Prompt 更新发布后，引用它的已发布策略立即使用最新内容。</p>
+            <span class="state-tag success">系统提示</span>
+          </article>
+          <article>
+            <h3>停用资源</h3>
+            <p>模型、提示词、知识指南被策略引用时，停用前必须二次确认，并提示引用策略将同步停用。</p>
+            <span class="state-tag danger">二次确认</span>
+          </article>
+          <article>
+            <h3>策略调试</h3>
+            <p>调试完成后展示命中链路、命中策略、绑定资源和最终 Prompt，不展示模型生成答案。</p>
+            <span class="state-tag info">结果校验</span>
+          </article>
+          <article>
+            <h3>默认兜底</h3>
+            <p>默认模型、默认提示词和默认维度用于保障必须使用 AI 的流程节点不会缺配置。</p>
+            <span class="state-tag warn">流程保障</span>
+          </article>
+        </div>
+      </section>
+
+      <section id="scope" class="section-band light-band">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Scope</p>
+          <h2>本版方案边界</h2>
+          <p>当前方案聚焦配置链路闭环，暂不展开权限体系、历史版本和复杂恢复机制。</p>
+        </div>
+
+        <div class="scope-grid reveal">
+          <article>
+            <h3>纳入本版</h3>
+            <ul>
+              <li>模型、业务维度、提示词、知识指南配置。</li>
+              <li>策略编排与流程节点绑定。</li>
+              <li>按维度优先级进行策略命中。</li>
+              <li>策略调试查看命中结果与 Prompt 拼接。</li>
+              <li>资源停用时同步停用引用策略。</li>
+            </ul>
+          </article>
+          <article>
+            <h3>暂不纳入</h3>
+            <ul>
+              <li>角色权限细分。</li>
+              <li>Prompt 或策略历史版本追溯。</li>
+              <li>停用后一键恢复。</li>
+              <li>调试阶段真实调用模型并输出 AI 结果。</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <div class="toast" role="status" aria-live="polite"></div>
+
+    <div class="modal" aria-hidden="true" role="dialog" aria-labelledby="modalTitle">
+      <div class="modal-panel">
+        <button class="modal-close" type="button" aria-label="关闭">×</button>
+        <p class="eyebrow">Dependency Warning</p>
+        <h2 id="modalTitle">确认停用该资源？</h2>
+        <p>
+          当前资源被 2 条已发布策略引用。确认停用后，相关策略会同步停用；对应流程将不再使用这些策略，需要重新配置或发布可用策略。
+        </p>
+        <div class="modal-actions">
+          <button class="secondary-action modal-cancel" type="button">取消</button>
+          <button class="danger-button modal-confirm" type="button">确认停用</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
