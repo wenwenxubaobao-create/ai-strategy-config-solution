@@ -1,11 +1,8 @@
-const viewButtons = document.querySelectorAll("[data-view]");
-const panels = document.querySelectorAll("[data-panel]");
 const toast = document.querySelector(".toast");
 const modal = document.querySelector(".modal");
 const openModalButton = document.querySelector("[data-open-modal]");
 const closeModalButtons = document.querySelectorAll(".modal-close, .modal-cancel");
 const confirmModalButton = document.querySelector(".modal-confirm");
-const runDebugButton = document.querySelector(".run-debug");
 const shotTabs = document.querySelectorAll(".shot-tab");
 
 function showToast(message) {
@@ -16,22 +13,6 @@ function showToast(message) {
     toast.classList.remove("is-visible");
   }, 2200);
 }
-
-function setActiveView(viewName) {
-  viewButtons.forEach((button) => {
-    button.classList.toggle("is-active", button.dataset.view === viewName);
-  });
-
-  panels.forEach((panel) => {
-    panel.classList.toggle("is-active", panel.dataset.panel === viewName);
-  });
-}
-
-viewButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    setActiveView(button.dataset.view);
-  });
-});
 
 if (openModalButton) {
   openModalButton.addEventListener("click", () => {
@@ -61,13 +42,6 @@ if (modal) {
       modal.classList.remove("is-open");
       modal.setAttribute("aria-hidden", "true");
     }
-  });
-}
-
-if (runDebugButton) {
-  runDebugButton.addEventListener("click", () => {
-    setActiveView("debug");
-    showToast("调试完成：已命中 MAX-用户-1-策略");
   });
 }
 

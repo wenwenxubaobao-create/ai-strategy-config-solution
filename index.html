@@ -34,7 +34,7 @@
           </p>
 
           <div class="hero-actions" aria-label="核心结论">
-            <a class="primary-action" href="#prototype">查看高保真界面</a>
+            <a class="primary-action" href="#prototype">查看逻辑示意</a>
             <a class="secondary-action" href="#logic">查看命中逻辑</a>
           </div>
 
@@ -52,194 +52,83 @@
               <dd>资源配置、策略编排、命中调试、停用联动</dd>
             </div>
           </dl>
+
+          <div class="fit-panel" aria-label="方案适用场景">
+            <h2>相对单表策略，更适合这些场景</h2>
+            <ul>
+              <li>多业务线、多流程节点，需要长期维护 AI 规则。</li>
+              <li>Prompt、模型、知识指南需要复用、默认和统一治理。</li>
+              <li>策略条件会持续扩展，不希望每次新增都改表结构。</li>
+              <li>需要降低重复配置成本，并保留清晰的命中逻辑。</li>
+            </ul>
+          </div>
         </div>
 
-        <section id="prototype" class="product-frame reveal" aria-label="高保真产品界面展示">
-          <div class="frame-topbar">
-            <div class="frame-logo">BILLJIE</div>
-            <div class="frame-search">搜索策略 / 模型 / 提示词</div>
-            <div class="frame-user">B-10101 徐包包</div>
+        <section id="prototype" class="logic-map reveal" aria-label="配置逻辑示意图">
+          <div class="map-header">
+            <p class="eyebrow">Logic Preview</p>
+            <h2>一条策略如何生效</h2>
+            <p>首屏只表达主配置逻辑，策略调试作为辅助校验能力放在后续页面说明中。</p>
           </div>
 
-          <div class="frame-body">
-            <aside class="frame-sidebar">
-              <p>策略编排与调试</p>
-              <button class="side-link is-active" type="button" data-view="strategy">策略编排</button>
-              <button class="side-link" type="button" data-view="debug">策略调试</button>
-              <p>底层资源配置</p>
-              <button class="side-link" type="button" data-view="resources">资源总览</button>
-            </aside>
-
-            <div class="frame-main">
-              <div class="mock-tabs" role="tablist" aria-label="界面切换">
-                <button class="mock-tab is-active" type="button" data-view="strategy">策略编排</button>
-                <button class="mock-tab" type="button" data-view="debug">策略调试</button>
-                <button class="mock-tab" type="button" data-view="resources">资源配置</button>
+          <div class="map-stack" aria-label="从资源配置到策略命中的流程">
+            <article class="map-node resources-node">
+              <span class="map-step">01</span>
+              <div>
+                <h3>底层资源</h3>
+                <p>先维护可复用配置</p>
               </div>
+              <div class="mini-token-grid" aria-label="底层资源类型">
+                <span>AI 模型</span>
+                <span>业务维度</span>
+                <span>提示词</span>
+                <span>知识&指南</span>
+              </div>
+            </article>
 
-              <section class="mock-panel is-active" data-panel="strategy">
-                <div class="toolbar">
-                  <div class="segmented">
-                    <button class="is-active" type="button">全部 4</button>
-                    <button type="button">已发布 3</button>
-                    <button type="button">已停用 1</button>
-                  </div>
-                  <div class="toolbar-actions">
-                    <span class="input-like">策略名称</span>
-                    <span class="input-like">业务线</span>
-                    <button class="teal-button" type="button">新增策略</button>
-                  </div>
-                </div>
+            <div class="map-arrow" aria-hidden="true">↓</div>
 
-                <article class="strategy-row">
-                  <header>
-                    <div>
-                      <h3>MAX-用户-1-策略</h3>
-                      <p>业务线：华为 BSL-001 ｜ 阿里 BSL-002</p>
-                    </div>
-                    <div class="row-actions">
-                      <button class="icon-action" type="button" aria-label="复制">复制</button>
-                      <button class="icon-action" type="button" aria-label="编辑">编辑</button>
-                      <span class="status-pill published">已发布</span>
-                    </div>
-                  </header>
+            <article class="map-node strategy-node">
+              <span class="map-step">02</span>
+              <div>
+                <h3>策略编排</h3>
+                <p>把流程节点、维度条件和资源绑定成策略</p>
+              </div>
+              <div class="binding-row">
+                <span>流程节点</span>
+                <b>+</b>
+                <span>维度条件</span>
+                <b>+</b>
+                <span>资源绑定</span>
+              </div>
+            </article>
 
-                  <div class="node-grid">
-                    <div class="node-card">
-                      <span class="node-icon orange">JD</span>
-                      <strong>JD 清洗</strong>
-                      <dl>
-                        <div><dt>Prompt</dt><dd>JD 清洗-用户-1-升级版</dd></div>
-                        <div><dt>Model</dt><dd>MAX</dd></div>
-                        <div><dt>知识</dt><dd>招聘需求规则</dd></div>
-                      </dl>
-                    </div>
-                    <div class="node-card">
-                      <span class="node-icon amber">CV</span>
-                      <strong>简历初筛</strong>
-                      <dl>
-                        <div><dt>Prompt</dt><dd>简历初筛-元提示词</dd></div>
-                        <div><dt>Model</dt><dd>默认模型</dd></div>
-                        <div><dt>知识</dt><dd>时间 / 薪资过高</dd></div>
-                      </dl>
-                    </div>
-                    <div class="node-card">
-                      <span class="node-icon green">S</span>
-                      <strong>简历算分</strong>
-                      <dl>
-                        <div><dt>Prompt</dt><dd>简历算分-用户-1-升级版</dd></div>
-                        <div><dt>Model</dt><dd>MAX</dd></div>
-                        <div><dt>知识</dt><dd>培训经历</dd></div>
-                      </dl>
-                    </div>
-                  </div>
-                </article>
+            <div class="map-arrow" aria-hidden="true">↓</div>
 
-                <article class="strategy-row compact-row">
-                  <header>
-                    <div>
-                      <h3>30B-技术岗-默认-策略</h3>
-                      <p>岗位类型：技术类 JBT-001</p>
-                    </div>
-                    <div class="row-actions">
-                      <span class="status-pill published">已发布</span>
-                    </div>
-                  </header>
-                  <div class="compact-nodes">
-                    <span>岗位分类</span>
-                    <span>JD 清洗</span>
-                    <span>简历初筛</span>
-                    <span>简历算分</span>
-                  </div>
-                </article>
-              </section>
+            <article class="map-node match-node">
+              <span class="map-step">03</span>
+              <div>
+                <h3>策略命中</h3>
+                <p>同一请求命中多条策略时，按维度优先级排序</p>
+              </div>
+              <div class="priority-strip">
+                <span class="rank-one">优先级 1</span>
+                <span>优先级 2</span>
+                <span>优先级 3</span>
+              </div>
+            </article>
 
-              <section class="mock-panel" data-panel="debug">
-                <div class="debug-layout">
-                  <div class="debug-request">
-                    <h3>调试请求</h3>
-                    <label>工单名称 / 编号</label>
-                    <div class="form-control">G202610102033</div>
-                    <label>流程节点</label>
-                    <div class="form-control chip-control">JD 清洗 <span>×</span></div>
-                    <button class="teal-button run-debug" type="button">运行调试</button>
-                    <p class="logic-note">
-                      调试只校验策略命中与 Prompt 拼接，不调用模型生成答案。
-                    </p>
-                  </div>
-
-                  <div class="debug-result">
-                    <h3>命中结果</h3>
-                    <div class="match-chain">
-                      <div><span>1</span><strong>业务线</strong><em>华为 BSL-001</em></div>
-                      <div><span>2</span><strong>岗位类型</strong><em>技术类 JBT-001</em></div>
-                      <div><span>3</span><strong>策略编排</strong><em>MAX-用户-1-策略</em></div>
-                    </div>
-                    <div class="result-table">
-                      <p><span>Prompt</span><strong>JD 清洗-用户-1-升级版</strong></p>
-                      <p><span>Model</span><strong>MAX</strong></p>
-                      <p><span>知识&指南</span><strong>招聘需求规则 + 时间规则检索</strong></p>
-                    </div>
-                  </div>
-
-                  <div class="prompt-preview">
-                    <div class="preview-head">
-                      <h3>最终调用 Prompt</h3>
-                      <span>命中规则 + 主 Prompt + 追加规则 + 检索知识</span>
-                    </div>
-                    <pre>你是一名资深技术岗招聘评估专家。
-
-第一步：解析 JD，确定评估维度与必要条件。
-第二步：基于业务线「华为」与岗位类型「技术类」执行匹配。
-第三步：追加知识指南，优先处理时间、薪资、海外背景等规则。
-
-请输出结构化评估结果，不得因候选人优秀而降低标准。</pre>
-                  </div>
-                </div>
-              </section>
-
-              <section class="mock-panel" data-panel="resources">
-                <div class="resource-board">
-                  <article>
-                    <span class="resource-kicker">Model</span>
-                    <h3>AI 模型</h3>
-                    <p>维护模型名称、类型、URL、API Key、默认模型和授权状态。</p>
-                    <strong>Qwen-MAX</strong>
-                    <em>默认模型 · 已发布 · API Key 可用</em>
-                  </article>
-                  <article>
-                    <span class="resource-kicker">Dimension</span>
-                    <h3>业务维度</h3>
-                    <p>定义策略命中优先级，数字越小优先级越高。</p>
-                    <strong>业务线 · 优先级 1</strong>
-                    <em>华为 / 阿里 / 百度 / VIVO</em>
-                  </article>
-                  <article>
-                    <span class="resource-kicker">Prompt</span>
-                    <h3>提示词</h3>
-                    <p>更新发布后，已发布策略立即使用最新内容。</p>
-                    <strong>JD 清洗-用户-1-升级版</strong>
-                    <em>绑定 JD 清洗 · 被调用 1</em>
-                  </article>
-                  <article>
-                    <span class="resource-kicker">Guide</span>
-                    <h3>知识&指南</h3>
-                    <p>作为追加规则或检索知识参与最终 Prompt 拼接。</p>
-                    <strong>时间评估指南</strong>
-                    <em>应用场景：时间类要求评估</em>
-                  </article>
-                </div>
-
-                <div class="dependency-warning">
-                  <div>
-                    <strong>停用联动提醒</strong>
-                    <p>该提示词被 2 条策略引用。确认停用后，引用它的策略将同步停用。</p>
-                  </div>
-                  <button class="danger-button" type="button" data-open-modal>停用资源</button>
-                </div>
-              </section>
-            </div>
           </div>
+
+          <div class="map-note">
+            <strong>输出</strong>
+            <p>业务节点获得命中策略、Model、Prompt、知识&指南，并形成最终调用 Prompt。</p>
+          </div>
+
+          <aside class="assist-note" aria-label="辅助能力说明">
+            <span>辅助验证</span>
+            <p>策略调试用于人工检查命中结果与 Prompt 拼接，不参与主链路运行。</p>
+          </aside>
         </section>
       </section>
 
